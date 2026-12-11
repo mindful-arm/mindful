@@ -757,6 +757,14 @@ details p {
   color: var(--muted);
 }
 
+.team-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
 .team-card-content {
   padding: 26px;
 }
@@ -2708,7 +2716,7 @@ input[type="submit"] {
   background: none !important;
 }
 
-img:not(.logo img):not([src*="logo"]):not([src*="mindful-logo"]) {
+img:not(.logo img, [src*="logo"], .team-photo img, .specialist-v2-photo img) {
   display: none !important;
 }
 
