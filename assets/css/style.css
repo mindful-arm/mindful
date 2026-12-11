@@ -1093,6 +1093,12 @@ details p {
   max-width: 780px;
 }
 
+.administrator-profile-heading {
+  font-size: min(clamp(24px, 3vw, 40.5px), 4.4vw);
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
 .article-section {
   padding: 0 0 48px;
   margin-bottom: 48px;
