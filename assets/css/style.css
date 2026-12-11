@@ -130,6 +130,11 @@ h2 {
   filter: none;
 }
 
+/* Crop the tagline baked into the header logo, keeping the full mark. */
+.site-header .logo img[src*="mindful-logo.png"] {
+  clip-path: inset(0 0 10% 0);
+}
+
 .main-nav {
   display: flex;
   align-items: center;
