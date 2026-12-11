@@ -331,6 +331,15 @@ html:has(body > .site-footer) {
   align-items: start;
 }
 
+.home-services-title {
+  margin: 0;
+  font-size: clamp(1.625rem, 3.2vw, 2.625rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
 .link-list {
   display: grid;
   gap: 14px;
