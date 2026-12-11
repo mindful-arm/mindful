@@ -4948,10 +4948,10 @@ a:not([aria-current="location"]):focus-visible {
   не иметь класса. Берём первый элемент после имени.
 */
 
-.team-card .team-card-body > h2 + *,
-.team-card .team-card-body > h3 + *,
-.team-card .team-card-content > h2 + *,
-.team-card .team-card-content > h3 + *,
+.team-card .team-card-body > h2 + :not(.consultation-price),
+.team-card .team-card-body > h3 + :not(.consultation-price),
+.team-card .team-card-content > h2 + :not(.consultation-price),
+.team-card .team-card-content > h3 + :not(.consultation-price),
 
 .team-card .team-card-body > .team-role,
 .team-card .team-card-body > .team-card-role,
@@ -5062,15 +5062,61 @@ a:not([aria-current="location"]):focus-visible {
     font-size: 18px !important;
   }
 
-  .team-card .team-card-body > h2 + *,
-  .team-card .team-card-body > h3 + *,
-  .team-card .team-card-content > h2 + *,
-  .team-card .team-card-content > h3 + * {
+  .team-card .team-card-body > h2 + :not(.consultation-price),
+  .team-card .team-card-body > h3 + :not(.consultation-price),
+  .team-card .team-card-content > h2 + :not(.consultation-price),
+  .team-card .team-card-content > h3 + :not(.consultation-price) {
     font-size: 13.5px !important;
   }
 }
 
 /* TEAM_CARD_COMPACT_V2_END */
+
+.consultation-price {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.625rem;
+  background: #eaf4f1;
+  color: #31554f !important;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.consultation-price strong,
+.consultation-price span {
+  color: inherit !important;
+}
+
+.profile-consultation-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.625rem;
+  padding: 0.6rem 0.875rem;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+}
+
+.profile-consultation-price-list {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.profile-consultation-price-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.125rem 1rem;
+  color: inherit !important;
+}
+
+.profile-consultation-price-list dd {
+  margin: 0;
+  font-weight: 700;
+}
 
 /* CONTACT_SUBMIT_3D_FINAL_START */
 
