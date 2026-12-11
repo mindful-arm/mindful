@@ -329,14 +329,20 @@ html:has(body > .site-footer) {
 }
 
 .home-care-panel {
+  --care-mint: #a9deda;
+  --care-sea: #668784;
+  --care-cream: #f5ede4;
+  --care-coral: #fda895;
+  --care-vanilla: #fee3a9;
+  --care-ink: color-mix(in srgb, var(--care-sea) 64%, #1f2a2e);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: clamp(1.25rem, 4vw, 3rem);
   border-radius: 1.5rem;
   background:
-    radial-gradient(ellipse at 82% 2%, #dcd2c4 0, transparent 52%),
-    linear-gradient(145deg, #f5ede4, #f5f0e9 67%, #ebe2d6);
+    radial-gradient(ellipse at 82% 2%, color-mix(in srgb, var(--care-mint) 40%, transparent), transparent 55%),
+    var(--care-cream);
 }
 
 .home-care-panel::before,
@@ -351,7 +357,10 @@ html:has(body > .site-footer) {
   inset: 0 0 auto auto;
   width: 23%;
   height: clamp(11rem, 22vw, 16rem);
-  background: repeating-linear-gradient(90deg, #e2d7c8 0, #f6eee4 4px, #f2ebdf 7px, #d9cdbd 10px);
+  background: repeating-linear-gradient(90deg,
+    color-mix(in srgb, var(--care-sea) 19%, var(--care-cream)) 0,
+    var(--care-cream) 4px, var(--care-cream) 7px,
+    color-mix(in srgb, var(--care-sea) 19%, var(--care-cream)) 10px);
   mask-image: radial-gradient(ellipse at top right, #000 28%, transparent 78%);
 }
 
@@ -361,16 +370,16 @@ html:has(body > .site-footer) {
   width: 31%;
   aspect-ratio: 1.6;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  border: clamp(5px, 1.05vw, 14px) solid #898d70;
+  border: clamp(5px, 1.05vw, 14px) solid var(--care-sea);
   border-bottom: 0;
-  box-shadow: 0 0 1.1rem #fff8ea;
+  box-shadow: 0 0 1.1rem var(--care-cream);
   mask-image: linear-gradient(#000 5%, #0008 58%, transparent);
 }
 
 .home-care-panel h2 {
   max-width: 69%;
   margin: 0 0 clamp(1.5rem, 4vw, 3.5rem);
-  color: #515845 !important;
+  color: var(--care-ink) !important;
   font-size: clamp(1.5rem, 3.2vw, 2.875rem);
   line-height: 1.2;
   font-weight: 700;
@@ -386,7 +395,7 @@ html:has(body > .site-footer) {
 .care-principle h3::before {
   content: "";
   display: block;
-  background: #777f64;
+  background: var(--care-sea);
 }
 
 .home-care-panel h2::before {
@@ -406,14 +415,14 @@ html:has(body > .site-footer) {
   flex-direction: column;
   gap: 0.65rem;
   padding: clamp(1rem, 2.4vw, 1.5rem);
-  border: 1px solid #d6ccbe;
+  border: 1px solid color-mix(in srgb, var(--care-sea) 24%, var(--care-cream));
   border-radius: 1rem;
-  background: #fbf7f054;
+  background: color-mix(in srgb, var(--care-cream) 62%, #fff 38%);
 }
 
 .care-principle h3 {
   margin: 0;
-  color: #514e43 !important;
+  color: var(--care-ink) !important;
   font-size: clamp(1rem, 1.75vw, 1.375rem);
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -435,8 +444,8 @@ html:has(body > .site-footer) {
 .care-mark--evidence {
   isolation: isolate;
   background:
-    radial-gradient(ellipse 35% 47% at 37% 103%, #e6d8bdde 98%, transparent),
-    radial-gradient(ellipse 33% 69% at 68% 103%, #a4a68c 30%, #c4c4ab 98%, transparent);
+    radial-gradient(ellipse 35% 47% at 37% 103%, color-mix(in srgb, var(--care-vanilla) 68%, transparent) 98%, transparent),
+    radial-gradient(ellipse 33% 69% at 68% 103%, var(--care-sea) 24%, var(--care-mint) 98%, transparent);
 }
 
 .care-mark--evidence::before {
@@ -445,23 +454,23 @@ html:has(body > .site-footer) {
   z-index: -1;
   inset: 3% 41% 0 22%;
   border-radius: 5rem 5rem 0 0;
-  background: repeating-linear-gradient(90deg, #a3a68c 0 1px, transparent 1px 6px);
+  background: repeating-linear-gradient(90deg, var(--care-sea) 0 1px, transparent 1px 6px);
 }
 
 .care-mark--team {
   background:
-    radial-gradient(circle 2.75rem at 50% 37%, #e5d9c49e 0 79%, #c6c1a6c4 98%, transparent),
-    radial-gradient(circle 2.75rem at 36% 76%, #ded1b7a3 0 98%, transparent),
-    radial-gradient(circle 2.75rem at 64% 76%, #ded1b7a3 0 98%, transparent);
+    radial-gradient(circle 2.75rem at 50% 37%, color-mix(in srgb, var(--care-mint) 70%, transparent) 0 98%, transparent),
+    radial-gradient(circle 2.75rem at 36% 76%, color-mix(in srgb, var(--care-vanilla) 54%, transparent) 0 98%, transparent),
+    radial-gradient(circle 2.75rem at 64% 76%, color-mix(in srgb, var(--care-coral) 35%, transparent) 0 98%, transparent);
   background-blend-mode: multiply;
 }
 
 .care-mark--plan {
   background: radial-gradient(ellipse 58% 115% at 50% 100%,
-    #a0a489 0 27%, #bec0a8 28%, transparent 29% 43%,
-    #c6c5b3 43.5% 44%, transparent 44.5% 60%,
-    #9da18a 60.5% 61%, transparent 61.5% 77%,
-    #777f64 77.5% 78%, transparent 78.5%);
+    var(--care-sea) 0 24%, var(--care-mint) 28%, transparent 29% 43%,
+    var(--care-mint) 43.5% 44%, transparent 44.5% 60%,
+    color-mix(in srgb, var(--care-sea) 58%, var(--care-mint)) 60.5% 61%, transparent 61.5% 77%,
+    var(--care-sea) 77.5% 78%, transparent 78.5%);
 }
 
 @media (max-width: 720px) {
