@@ -3860,7 +3860,7 @@ main [class*="separator"] {
 /* Homepage FAQ */
 .home-faq-section {
   padding: clamp(3rem, 6vw, 5rem) 0;
-  background: #edf5f2;
+  background: #668784;
 }
 
 .home-faq-section .container {
@@ -3869,7 +3869,7 @@ main [class*="separator"] {
 
 .home-faq-section h2 {
   margin: 0 0 1.5rem;
-  color: #294c46 !important;
+  color: #ffffff !important;
   font-size: clamp(1.65rem, 3vw, 2.625rem);
   line-height: 1.2;
   font-weight: 600;
