@@ -324,6 +324,17 @@ html:has(body > .site-footer) {
   margin: 0;
 }
 
+.home-staff-photo {
+  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.home-staff-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(0.875rem, 2vw, 1.5rem);
+}
+
 .home-care-principles {
   padding: clamp(2.5rem, 6vw, 5rem) 0;
 }
@@ -2900,7 +2911,7 @@ input[type="submit"] {
   background: none !important;
 }
 
-img:not(.logo img, [src*="logo"], .team-photo img, .specialist-v2-photo img) {
+img:not(.logo img, [src*="logo"], .team-photo img, .specialist-v2-photo img, .home-staff-photo img) {
   display: none !important;
 }
 
