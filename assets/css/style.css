@@ -5104,13 +5104,22 @@ a:not([aria-current="location"]):focus-visible {
   width: fit-content;
   max-width: 100%;
   margin: 0;
-  padding: 0.3rem 0.65rem;
-  border-radius: 0.625rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #c5dad4;
+  border-radius: 0.75rem;
   background: #eaf4f1;
   color: #31554f !important;
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   line-height: 1.45;
+}
+
+.team-card .team-card-body:has(> .consultation-price) {
+  flex: 1;
+}
+
+.team-card .consultation-price {
+  margin-block-start: auto;
 }
 
 .consultation-price strong,
@@ -5122,10 +5131,14 @@ a:not([aria-current="location"]):focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.25rem 0.625rem;
-  padding: 0.6rem 0.875rem;
-  margin-bottom: 0.75rem;
-  font-size: 1rem;
+  gap: 0.25rem 0.75rem;
+  padding: 0.65rem 0.9rem;
+  margin-block-start: 1rem;
+}
+
+.profile-consultation-price strong,
+.profile-consultation-price dd {
+  font-size: 1.0625rem;
 }
 
 .profile-consultation-price-list {
@@ -5139,6 +5152,11 @@ a:not([aria-current="location"]):focus-visible {
   justify-content: space-between;
   gap: 0.125rem 1rem;
   color: inherit !important;
+}
+
+.profile-consultation-price-list > div + div {
+  border-top: 1px solid #c5dad4;
+  padding-top: 0.4rem;
 }
 
 .profile-consultation-price-list dd {
