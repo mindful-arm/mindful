@@ -1,5 +1,10 @@
 # Keep unfinished pages in the repository until their copy is ready.
 exclude:
+  - am/corporate.html
+  - am/problems.html
+  - am/problems/depressive-states.html
+  - en/corporate.html
+  - en/problems.html
   - am/corporate/consultancy.html
   - am/corporate/executive-coaching.html
   - am/corporate/staff-clinical-services.html

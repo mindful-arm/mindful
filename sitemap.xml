@@ -39,32 +39,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://mindfulcenter.am/am/problems/depressive-states.html</loc>
-    <xhtml:link rel="alternate" hreflang="hy" href="https://mindfulcenter.am/am/problems/depressive-states.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mindfulcenter.am/am/problems/depressive-states.html" />
-    <lastmod>2026-07-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mindfulcenter.am/am/problems.html</loc>
-    <xhtml:link rel="alternate" hreflang="hy" href="https://mindfulcenter.am/am/problems.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://mindfulcenter.am/en/problems.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mindfulcenter.am/am/problems.html" />
-    <lastmod>2026-07-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mindfulcenter.am/en/problems.html</loc>
-    <xhtml:link rel="alternate" hreflang="hy" href="https://mindfulcenter.am/am/problems.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://mindfulcenter.am/en/problems.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mindfulcenter.am/am/problems.html" />
-    <lastmod>2026-07-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mindfulcenter.am/am/services/psychological-adolescents.html</loc>
     <xhtml:link rel="alternate" hreflang="hy" href="https://mindfulcenter.am/am/services/psychological-adolescents.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://mindfulcenter.am/en/services/psychological-adolescents.html" />
