@@ -21,6 +21,7 @@ function initContactForm() {
   ).toLowerCase();
 
   const isEnglish = pageLanguage.startsWith("en");
+  const minimumMessageLength = 10;
 
   const formText = isEnglish
     ? {
@@ -39,7 +40,7 @@ function initContactForm() {
         emailInvalid:
           "Please enter a valid email address.",
         messageTooShort:
-          "Please provide a little more detail.",
+          `Please enter at least ${minimumMessageLength} characters.`,
         sending: "Sending...",
         send: "Send",
         success:
@@ -72,7 +73,7 @@ function initContactForm() {
         emailInvalid:
           "Խնդրում ենք գրել ճիշտ էլ․ հասցե։",
         messageTooShort:
-          "Խնդրում ենք գրել մի փոքր ավելի մանրամասն։",
+          `Խնդրում ենք գրել առնվազն ${minimumMessageLength} նիշ։`,
         sending: "Ուղարկվում է...",
         send: "Ուղարկել",
         success:
@@ -199,7 +200,7 @@ function initContactForm() {
   function validateMessage() {
     const value = messageInput.value.trim();
     if (!value) return setError("message", formText.required);
-    if (value.length < 5) return setError("message", formText.messageTooShort);
+    if (value.length < minimumMessageLength) return setError("message", formText.messageTooShort);
     return setError("message", "");
   }
 
