@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mindful-arm.github.io/mindful/sitemap.xml
+Sitemap: https://mindfulcenter.am/sitemap.xml
