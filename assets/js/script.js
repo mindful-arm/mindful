@@ -1,15 +1,19 @@
-document.addEventListener("DOMContentLoaded", function () {
+function initContactForm() {
   const contactForm = document.getElementById("contactForm");
-  if (!contactForm) return;
+  if (!contactForm || contactForm.dataset.initialized === "true") return;
+  contactForm.dataset.initialized = "true";
 
-  const countryPicker = document.getElementById("countryPicker");
-  const countryButton = document.getElementById("countryPickerButton");
-  const countryCurrent = document.getElementById("countryPickerCurrent");
-  const countryCode = document.getElementById("countryCode");
-  const phoneInput = document.getElementById("phone");
-  const countryOptions = document.querySelectorAll(".country-option");
-  const formStatus = document.getElementById("formStatus");
-  const submitButton = document.getElementById("contactSubmit");
+  const countryPicker = contactForm.querySelector("#countryPicker");
+  const countryButton = contactForm.querySelector("#countryPickerButton");
+  const countryCurrent = contactForm.querySelector("#countryPickerCurrent");
+  const countryCode = contactForm.querySelector("#countryCode");
+  const phoneInput = contactForm.querySelector("#phone");
+  const nameInput = contactForm.querySelector("#name");
+  const emailInput = contactForm.querySelector("#email");
+  const messageInput = contactForm.querySelector("#message");
+  const countryOptions = countryPicker.querySelectorAll(".country-option");
+  const formStatus = contactForm.querySelector("#formStatus");
+  const submitButton = contactForm.querySelector("#contactSubmit");
 
   /* CONTACT_FORM_I18N_START */
   const pageLanguage = (
@@ -135,9 +139,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function setError(inputId, message) {
-    const input = document.getElementById(inputId);
+    const input = contactForm.querySelector("#" + inputId);
     const row = input.closest(".form-row");
-    const error = document.getElementById(inputId + "Error");
+    const error = row.querySelector(".field-error");
 
     if (message) {
       row.classList.add("has-error");
@@ -151,7 +155,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function validateName() {
-    const value = document.getElementById("name").value.trim();
+    const value = nameInput.value.trim();
     if (!value) return setError("name", formText.required);
     if (value.length < 2) return setError("name", formText.nameTooShort);
     return setError("name", "");
@@ -161,7 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const code = countryCode.value;
     const raw = phoneInput.value.trim();
     const digits = onlyDigits(raw);
-    const active = document.querySelector(".country-option.is-active");
+    const active = countryPicker.querySelector(".country-option.is-active");
     const example = active ? active.dataset.placeholder : "";
     const allowed = localLengthRules[code] || [7, 8, 9, 10, 11, 12];
 
@@ -179,7 +183,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function validateEmail() {
-    const value = document.getElementById("email").value.trim();
+    const value = emailInput.value.trim();
 
     if (!value) {
       return setError("email", formText.required);
@@ -193,7 +197,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function validateMessage() {
-    const value = document.getElementById("message").value.trim();
+    const value = messageInput.value.trim();
     if (!value) return setError("message", formText.required);
     if (value.length < 5) return setError("message", formText.messageTooShort);
     return setError("message", "");
@@ -229,19 +233,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  document.addEventListener("click", function (event) {
-    if (!countryPicker.contains(event.target)) {
-      countryPicker.classList.remove("is-open");
-      countryButton.setAttribute("aria-expanded", "false");
-    }
-  });
-
   phoneInput.addEventListener("input", function () {
     phoneInput.value = phoneInput.value.replace(/[^\d\s\-()]/g, "");
   });
 
   ["name", "phone", "email", "message"].forEach(function (id) {
-    const input = document.getElementById(id);
+    const input = contactForm.querySelector("#" + id);
     if (!input) return;
 
     input.addEventListener("blur", function () {
@@ -268,11 +265,11 @@ document.addEventListener("DOMContentLoaded", function () {
     submitButton.disabled = true;
     submitButton.textContent = formText.sending;
 
-    const name = document.getElementById("name").value.trim();
+    const name = nameInput.value.trim();
     const code = countryCode.value;
     const phone = phoneInput.value.trim();
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message").value.trim();
+    const email = emailInput.value.trim();
+    const message = messageInput.value.trim();
 
     const formData = new FormData();
     formData.append(formText.fieldName, name);
@@ -300,7 +297,7 @@ document.addEventListener("DOMContentLoaded", function () {
           item.classList.remove("is-active");
         });
 
-        const armOption = document.querySelector('.country-option[data-code="+374"]');
+        const armOption = countryPicker.querySelector('.country-option[data-code="+374"]');
         if (armOption) armOption.classList.add("is-active");
 
         showStatus("success", formText.success);
@@ -314,6 +311,16 @@ document.addEventListener("DOMContentLoaded", function () {
       submitButton.textContent = formText.send;
     }
   });
+}
+
+document.addEventListener("DOMContentLoaded", initContactForm);
+
+document.addEventListener("click", function (event) {
+  const countryPicker = document.querySelector("#contactForm #countryPicker.is-open");
+  if (countryPicker && !countryPicker.contains(event.target)) {
+    countryPicker.classList.remove("is-open");
+    countryPicker.querySelector("#countryPickerButton").setAttribute("aria-expanded", "false");
+  }
 });
 
 
@@ -605,9 +612,7 @@ document.addEventListener("DOMContentLoaded", function () {
     absolutizeLinks(document, window.location.href);
     bindLinks();
 
-    if (typeof window.initContactForm === "function") {
-      window.initContactForm();
-    }
+    initContactForm();
   }
 
   async function transitionTo(targetHref) {
