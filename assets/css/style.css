@@ -1929,14 +1929,6 @@ details p {
   color: #25d366 !important;
 }
 
-.contact-social-icon.social-facebook {
-  color: #1877f2 !important;
-}
-
-.contact-social-icon.social-instagram {
-  color: #c13584 !important;
-}
-
 .contact-form {
   width: 100% !important;
   overflow: visible !important;
@@ -2102,7 +2094,7 @@ details p {
   margin-top: 26px !important;
   padding-top: 0 !important;
   border-top: 0 !important;
-  flex-wrap: nowrap !important;
+  flex-wrap: wrap !important;
   overflow: visible !important;
 }
 
@@ -2148,12 +2140,29 @@ details p {
   color: #25d366 !important;
 }
 
-.contact-socials .social-facebook {
+.contact-socials .contact-icon-fb {
   color: #1877f2 !important;
 }
 
-.contact-socials .social-instagram {
+.contact-socials .contact-icon-ig {
   color: #c13584 !important;
+}
+
+.contact-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+}
+
+.contact-profile-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #3c544e;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 
