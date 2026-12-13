@@ -504,6 +504,8 @@ document.addEventListener("DOMContentLoaded", function () {
       link.dataset.stableSpaAssetsBound = "1";
 
       link.addEventListener("click", function (event) {
+        if (event.defaultPrevented || event.button !== 0 ||
+            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         if (!isAllowedLink(link)) return;
 
         event.preventDefault();
@@ -537,6 +539,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     absolutizeLinks(nextHeader, targetHref);
     currentHeader.innerHTML = nextHeader.innerHTML;
+  }
+
+  function syncPageMetadata(nextDoc) {
+    const selector = 'link[rel="canonical"], link[rel="alternate"][hreflang], ' +
+      'meta[name="description"], meta[name="robots"], meta[property^="og:"], meta[name^="twitter:"]';
+
+    document.title = nextDoc.title;
+    document.head.querySelectorAll(selector).forEach((element) => element.remove());
+    nextDoc.head.querySelectorAll(selector).forEach((element) => {
+      document.head.appendChild(element.cloneNode(true));
+    });
   }
 
   function initServiceCards() {
@@ -620,7 +633,7 @@ document.addEventListener("DOMContentLoaded", function () {
         cache: "no-cache"
       });
 
-      if (!response.ok) throw new Error("fetch failed");
+      if (!response.ok || response.redirected) throw new Error("full navigation required");
 
       const text = await response.text();
       nextDoc = new DOMParser().parseFromString(text, "text/html");
@@ -711,10 +724,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     currentMain.replaceWith(nextMain.cloneNode(true));
     syncHeader(nextDoc, targetHref);
-
-    if (nextDoc.title) {
-      document.title = nextDoc.title;
-    }
+    syncPageMetadata(nextDoc);
 
     history.pushState({}, "", targetHref);
     setActiveNav(targetHref);

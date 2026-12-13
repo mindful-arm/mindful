@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mindful Armenia | Page not found</title>
+  <title>Mindful Armenia | Էջը չի գտնվել</title>
   <meta name="robots" content="noindex">
   <base href="/">
   <script>
@@ -22,25 +22,15 @@
   <header class="site-header">
     <div class="container">
       <div class="header-inner">
-        <a href="am/" class="logo" aria-label="Mindful Armenia home page">
+        <a href="am/" class="logo" aria-label="Mindful Armenia գլխավոր էջ">
           <img src="assets/images/mindful-logo.png" alt="Mindful Armenia">
         </a>
 
-        <nav class="main-nav" aria-label="Main navigation">
-          <a href="am/">Գլխավոր</a>
-          <a href="am/team.html">Մեր թիմը</a>
-          <a href="am/services.html">Ծառայություններ</a>
-<!-- MINDFUL_PROBLEMS_DISABLED_START -->
-<template data-mindful-disabled="problems">
-<a href="am/problems.html">Խնդիրներ</a>
-</template>
-<!-- MINDFUL_PROBLEMS_DISABLED_END -->
-          <!-- MINDFUL_CORPORATE_DISABLED_START -->
-<template data-mindful-disabled="corporate">
-<a href="am/corporate.html">Կազմակերպություններին</a>
-</template>
-<!-- MINDFUL_CORPORATE_DISABLED_END -->
-          <a href="am/contact.html">Կապ</a>
+        <nav class="main-nav" aria-label="Հիմնական նավարկություն">
+          <a href="am/" data-en-text="Home">Գլխավոր</a>
+          <a href="am/team.html" data-en-text="Our team">Մեր թիմը</a>
+          <a href="am/services.html" data-en-text="Services">Ծառայություններ</a>
+          <a href="am/contact.html" data-en-text="Contact">Կապ</a>
         </nav>
 
         <a href="en/" class="lang-switch">EN</a>
@@ -51,9 +41,9 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <h1>Էջը չի գտնվել</h1>
-        <p>Հղումը կարող է սխալ լինել կամ էջը տեղափոխված է։ Կարող եք վերադառնալ գլխավոր էջ։</p>
-        <a href="am/" class="btn">Գլխավոր էջ</a>
+        <h1 data-en-text="Page not found">Էջը չի գտնվել</h1>
+        <p data-en-text="The link may be incorrect or the page may have moved.">Հղումը կարող է սխալ լինել կամ էջը տեղափոխված է։ Կարող եք վերադառնալ գլխավոր էջ։</p>
+        <a href="am/" class="btn" data-en-text="Back to home">Գլխավոր էջ</a>
       </div>
     </section>
   </main>
@@ -61,10 +51,27 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© 2026 Mindful Armenia</p>
-      <p>Հոգեկան առողջության կենտրոն</p>
+      <p data-en-text="Mental Health Center">Հոգեկան առողջության կենտրոն</p>
     </div>
   </footer>
 
-  <script src="./assets/js/script.js?v=fc96109e833f"></script>
+  <script>
+    const pathFromSiteRoot = location.pathname.slice(new URL(document.baseURI).pathname.length);
+    if (/^en(?:\/|$)/.test(pathFromSiteRoot)) {
+      document.documentElement.lang = "en";
+      document.title = "Mindful Armenia | Page not found";
+      document.querySelectorAll("[data-en-text]").forEach((element) => {
+        element.textContent = element.dataset.enText;
+      });
+      document.querySelectorAll('a[href^="am/"]').forEach((link) => {
+        link.setAttribute("href", "en/" + link.getAttribute("href").slice(3));
+      });
+      document.querySelector(".logo").setAttribute("aria-label", "Mindful Armenia home page");
+      document.querySelector(".main-nav").setAttribute("aria-label", "Main navigation");
+      const languageLink = document.querySelector(".lang-switch");
+      languageLink.setAttribute("href", "am/");
+      languageLink.textContent = "AM";
+    }
+  </script>
 </body>
 </html>
