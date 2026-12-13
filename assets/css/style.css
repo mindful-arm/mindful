@@ -2346,55 +2346,6 @@ body {
   background: #f7f3ee;
 }
 
-.spa-slide-stage {
-  position: fixed;
-  left: 0;
-  right: 0;
-  top: var(--spa-slide-top, 147px);
-  bottom: var(--site-footer-height, 0px);
-  z-index: 999998;
-  overflow: hidden;
-  background: #f7f3ee;
-  pointer-events: none;
-}
-
-.spa-slide-panel {
-  position: absolute;
-  inset: 0;
-  overflow-y: auto;
-  background: #f7f3ee;
-  will-change: transform;
-}
-
-.spa-slide-panel > main {
-  width: 100%;
-  min-height: calc(100vh - var(--spa-slide-top, 147px) - var(--site-footer-height, 0px));
-  background: #f7f3ee;
-}
-
-body.spa-slide-running {
-  overflow: hidden !important;
-}
-
-body.spa-slide-running > main {
-  visibility: hidden !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .spa-slide-stage {
-    display: none !important;
-  }
-
-  body.spa-slide-running > main {
-    visibility: visible !important;
-  }
-
-  body.spa-slide-running {
-    overflow: auto !important;
-  }
-}
-
-
 /* Team specialists polish */
 .team-section {
   padding-top: 48px !important;
@@ -2887,8 +2838,6 @@ input[type="submit"] {
 .team-photo,
 .specialist-photo,
 .specialist-profile-photo,
-.spa-slide-stage,
-.spa-slide-panel,
 .card-image,
 .image-panel,
 .visual-panel,
@@ -3169,10 +3118,6 @@ body.floating-contact-scroll-up .floating-contact-btn {
   bottom: calc(30px + var(--site-footer-height, 0px)) !important;
   transform: translate3d(0, -4px, 0) scale(1.02) !important;
   opacity: 0.98 !important;
-}
-
-body.spa-slide-running .floating-contact-btn {
-  opacity: 0.72 !important;
 }
 
 body {

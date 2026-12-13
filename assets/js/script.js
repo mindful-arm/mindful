@@ -323,6 +323,23 @@ document.addEventListener("click", function (event) {
   }
 });
 
+const socialProfileUrls = {
+  facebook: "https://www.facebook.com/mindful.mhc",
+  instagram: "https://www.instagram.com/mindful.center/"
+};
+
+document.addEventListener("click", function (event) {
+  if (event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (!(event.target instanceof Element)) return;
+
+  const link = event.target.closest("a[data-social-profile]");
+  const destination = link && socialProfileUrls[link.dataset.socialProfile];
+  if (!destination) return;
+
+  event.preventDefault();
+  window.open(destination, "_blank", "noopener");
+});
 
 
 
@@ -369,7 +386,8 @@ document.addEventListener("click", function (event) {
 
 
 
-/* Stable SPA transition fixed relative assets */
+
+/* Measure the fixed footer for page spacing. */
 document.addEventListener("DOMContentLoaded", function () {
   const footer = document.querySelector("body > .site-footer");
   if (!footer) return;
@@ -475,20 +493,6 @@ document.addEventListener("DOMContentLoaded", function () {
     return page;
   }
 
-  function directionTo(targetHref) {
-    const currentPage = pageName(window.location.href);
-    const targetPage = pageName(targetHref);
-
-    const currentIndex = navOrder.indexOf(currentPage);
-    const targetIndex = navOrder.indexOf(targetPage);
-
-    if (currentIndex === -1 || targetIndex === -1) {
-      return "forward";
-    }
-
-    return targetIndex > currentIndex ? "forward" : "backward";
-  }
-
   function isAllowedLink(link) {
     if (!link || !link.href) return false;
     if (link.classList && link.classList.contains("lang-switch")) return false;
@@ -526,15 +530,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.querySelectorAll(".main-nav a").forEach(function (link) {
       link.classList.toggle("active", pageName(link.href) === targetPage);
-    });
-  }
-
-  function cleanupFreeze() {
-    isTransitioning = false;
-    document.body.classList.remove("spa-slide-running");
-
-    document.querySelectorAll(".spa-slide-stage").forEach(function (stage) {
-      stage.remove();
     });
   }
 
@@ -621,130 +616,34 @@ document.addEventListener("DOMContentLoaded", function () {
     if (isTransitioning) return;
     isTransitioning = true;
 
-    const currentMain = document.querySelector("main");
-    const header = document.querySelector(".site-header");
-
-    if (!currentMain) {
-      window.location.href = targetHref;
-      return;
-    }
-
-    let nextDoc;
-    let nextMain;
-
     try {
+      const currentMain = document.querySelector("main");
+      if (!currentMain) throw new Error("current main missing");
+
       const response = await fetch(targetHref, {
         credentials: "same-origin",
         cache: "no-cache"
       });
-
       if (!response.ok || response.redirected) throw new Error("full navigation required");
 
-      const text = await response.text();
-      nextDoc = new DOMParser().parseFromString(text, "text/html");
-
-      absolutizeLinks(nextDoc, targetHref);
-
-      nextMain = nextDoc.querySelector("main");
-
+      const nextDoc = new DOMParser().parseFromString(await response.text(), "text/html");
+      const nextMain = nextDoc.querySelector("main");
       if (!nextMain) throw new Error("next main missing");
+      absolutizeLinks(nextMain, targetHref);
+
+      currentMain.replaceWith(nextMain);
+      syncHeader(nextDoc, targetHref);
+      syncPageMetadata(nextDoc);
+
+      history.pushState({}, "", targetHref);
+      setActiveNav(targetHref);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      runPageScripts();
     } catch (error) {
-      cleanupFreeze();
       window.location.href = targetHref;
-      return;
+    } finally {
+      isTransitioning = false;
     }
-
-    const direction = directionTo(targetHref);
-    const headerBottom = header ? Math.round(header.getBoundingClientRect().bottom) : 147;
-    const width = window.innerWidth;
-
-    const oldEnd = direction === "forward" ? -width : width;
-    const newStart = direction === "forward" ? width : -width;
-
-    const stage = document.createElement("div");
-    stage.className = "spa-slide-stage";
-    stage.style.setProperty("--spa-slide-top", headerBottom + "px");
-
-    const oldPanel = document.createElement("div");
-    oldPanel.className = "spa-slide-panel";
-    oldPanel.style.transform = "translate3d(0, 0, 0)";
-    oldPanel.appendChild(currentMain.cloneNode(true));
-
-    const newPanel = document.createElement("div");
-    newPanel.className = "spa-slide-panel";
-    newPanel.style.transform = "translate3d(" + newStart + "px, 0, 0)";
-    newPanel.appendChild(nextMain.cloneNode(true));
-
-    stage.appendChild(oldPanel);
-    stage.appendChild(newPanel);
-    document.body.appendChild(stage);
-    document.body.classList.add("spa-slide-running");
-
-    const safetyTimer = window.setTimeout(function () {
-      cleanupFreeze();
-      window.location.href = targetHref;
-    }, 2600);
-
-    await new Promise(function (resolve) {
-      requestAnimationFrame(function () {
-        requestAnimationFrame(resolve);
-      });
-    });
-
-    const options = {
-      duration: 720,
-      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-      fill: "forwards"
-    };
-
-    try {
-      const oldAnim = oldPanel.animate(
-        [
-          { transform: "translate3d(0, 0, 0)" },
-          { transform: "translate3d(" + oldEnd + "px, 0, 0)" }
-        ],
-        options
-      );
-
-      const newAnim = newPanel.animate(
-        [
-          { transform: "translate3d(" + newStart + "px, 0, 0)" },
-          { transform: "translate3d(0, 0, 0)" }
-        ],
-        options
-      );
-
-      await Promise.all([
-        oldAnim.finished.catch(function () {}),
-        newAnim.finished.catch(function () {})
-      ]);
-    } catch (error) {
-      window.clearTimeout(safetyTimer);
-      cleanupFreeze();
-      window.location.href = targetHref;
-      return;
-    }
-
-    window.clearTimeout(safetyTimer);
-
-    currentMain.replaceWith(nextMain.cloneNode(true));
-    syncHeader(nextDoc, targetHref);
-    syncPageMetadata(nextDoc);
-
-    history.pushState({}, "", targetHref);
-    setActiveNav(targetHref);
-
-    stage.remove();
-    document.body.classList.remove("spa-slide-running");
-
-    window.scrollTo(0, 0);
-    runPageScripts();
-
-    if (typeof window.mindfulReloadVideos === "function") {
-      window.mindfulReloadVideos();
-    }
-
-    isTransitioning = false;
   }
 
   window.addEventListener("hashchange", openLinkedServiceCard);
