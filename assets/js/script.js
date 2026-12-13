@@ -614,14 +614,14 @@ document.addEventListener("DOMContentLoaded", function () {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         typeof main.animate !== "function") return;
 
-    const offset = movingForward ? "16px 0" : "-16px 0";
+    const offset = movingForward ? "28px 0" : "-28px 0";
     const content = main.querySelectorAll(
       ":scope > .container:not(section), :scope > section > .container, :scope > section.container > *"
     );
     content.forEach((element) => {
       element.animate(
         [{ translate: offset }, { translate: "0px 0" }],
-        { duration: 240, easing: "cubic-bezier(0.2, 0.75, 0.25, 1)" }
+        { duration: 460, easing: "cubic-bezier(0.35, 0, 0.25, 1)" }
       );
     });
   }
