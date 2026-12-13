@@ -2346,6 +2346,27 @@ body {
   background: #f7f3ee;
 }
 
+.menu-exit-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.menu-exit-layer > main {
+  position: absolute;
+  margin: 0;
+}
+
+/* Let the incoming page's background show through the outgoing content. */
+.menu-exit-layer > main,
+.menu-exit-layer > main > section,
+.menu-exit-layer > main > section::before,
+.menu-exit-layer > main > section::after {
+  background: transparent !important;
+}
+
 /* Team specialists polish */
 .team-section {
   padding-top: 48px !important;

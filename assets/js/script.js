@@ -415,6 +415,7 @@ document.addEventListener("DOMContentLoaded", function () {
   ];
 
   let isTransitioning = false;
+  let stopPageSlide;
 
   function basePath() {
     const path = window.location.pathname;
@@ -610,20 +611,50 @@ document.addEventListener("DOMContentLoaded", function () {
     initContactForm();
   }
 
-  function animatePageContent(main, movingForward) {
+  function animatePageContent(previousMain, nextMain, previousBounds, movingForward) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        typeof main.animate !== "function") return;
+        typeof nextMain.animate !== "function") return;
 
-    const offset = movingForward ? "28px 0" : "-28px 0";
-    const content = main.querySelectorAll(
+    const distance = movingForward ? window.innerWidth : -window.innerWidth;
+    const timing = { duration: 520, easing: "cubic-bezier(0.35, 0, 0.25, 1)", fill: "both" };
+    const exitLayer = document.createElement("div");
+    exitLayer.className = "menu-exit-layer";
+    exitLayer.setAttribute("aria-hidden", "true");
+    exitLayer.inert = true;
+
+    previousMain.style.top = previousBounds.top + "px";
+    previousMain.style.left = previousBounds.left + "px";
+    previousMain.style.width = previousBounds.width + "px";
+    previousMain.querySelectorAll("[id]").forEach((element) => {
+      if (document.getElementById(element.id)) element.removeAttribute("id");
+    });
+    exitLayer.append(previousMain);
+    document.body.append(exitLayer);
+
+    const animations = [
+      previousMain.animate([{ translate: "0px 0" }, { translate: -distance + "px 0" }], timing)
+    ];
+    const content = nextMain.querySelectorAll(
       ":scope > .container:not(section), :scope > section > .container, :scope > section.container > *"
     );
     content.forEach((element) => {
-      element.animate(
-        [{ translate: offset }, { translate: "0px 0" }],
-        { duration: 460, easing: "cubic-bezier(0.35, 0, 0.25, 1)" }
-      );
+      animations.push(element.animate(
+        [{ translate: distance + "px 0" }, { translate: "0px 0" }],
+        timing
+      ));
     });
+
+    function cleanup() {
+      window.clearTimeout(cleanupTimer);
+      animations.forEach((animation) => animation.cancel());
+      exitLayer.remove();
+      if (stopPageSlide === cleanup) stopPageSlide = undefined;
+    }
+
+    // An inactive tab can suspend animation frames.
+    const cleanupTimer = window.setTimeout(cleanup, timing.duration + 80);
+    stopPageSlide = cleanup;
+    Promise.allSettled(animations.map((animation) => animation.finished)).then(cleanup);
   }
 
   async function transitionTo(targetHref) {
@@ -650,6 +681,8 @@ document.addEventListener("DOMContentLoaded", function () {
       const movingForward = navOrder.indexOf(pageName(targetHref)) >
         navOrder.indexOf(pageName(window.location.href));
 
+      if (stopPageSlide) stopPageSlide();
+      const previousBounds = currentMain.getBoundingClientRect();
       currentMain.replaceWith(nextMain);
       syncHeader(nextDoc, targetHref);
       syncPageMetadata(nextDoc);
@@ -658,7 +691,7 @@ document.addEventListener("DOMContentLoaded", function () {
       setActiveNav(targetHref);
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       runPageScripts();
-      animatePageContent(nextMain, movingForward);
+      animatePageContent(currentMain, nextMain, previousBounds, movingForward);
     } catch (error) {
       window.location.href = targetHref;
     } finally {
@@ -863,6 +896,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const root = scope || document;
 
     root.querySelectorAll("video").forEach(function (video) {
+      if (video.closest(".menu-exit-layer")) return;
       try {
         video.muted = true;
         video.setAttribute("muted", "");
