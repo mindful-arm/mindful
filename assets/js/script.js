@@ -610,6 +610,22 @@ document.addEventListener("DOMContentLoaded", function () {
     initContactForm();
   }
 
+  function animatePageContent(main, movingForward) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        typeof main.animate !== "function") return;
+
+    const offset = movingForward ? "16px 0" : "-16px 0";
+    const content = main.querySelectorAll(
+      ":scope > .container:not(section), :scope > section > .container, :scope > section.container > *"
+    );
+    content.forEach((element) => {
+      element.animate(
+        [{ translate: offset }, { translate: "0px 0" }],
+        { duration: 240, easing: "cubic-bezier(0.2, 0.75, 0.25, 1)" }
+      );
+    });
+  }
+
   async function transitionTo(targetHref) {
     targetHref = normalizeUrl(targetHref);
 
@@ -631,6 +647,9 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!nextMain) throw new Error("next main missing");
       absolutizeLinks(nextMain, targetHref);
 
+      const movingForward = navOrder.indexOf(pageName(targetHref)) >
+        navOrder.indexOf(pageName(window.location.href));
+
       currentMain.replaceWith(nextMain);
       syncHeader(nextDoc, targetHref);
       syncPageMetadata(nextDoc);
@@ -639,6 +658,7 @@ document.addEventListener("DOMContentLoaded", function () {
       setActiveNav(targetHref);
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       runPageScripts();
+      animatePageContent(nextMain, movingForward);
     } catch (error) {
       window.location.href = targetHref;
     } finally {
