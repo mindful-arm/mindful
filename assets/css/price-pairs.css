@@ -1,0 +1,25 @@
+.consultation-price-pair {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.consultation-price-amounts,
+.profile-consultation-price-list.consultation-price-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.profile-consultation-price-list.consultation-price-pair > div {
+  display: grid;
+  align-content: space-between;
+  justify-content: normal;
+  gap: 0.2rem;
+  padding: 0;
+  border: 0;
+}
+
+.consultation-price-pair .consultation-price-amounts > strong,
+.profile-consultation-price-list.consultation-price-pair dd {
+  font-size: 0.875rem;
+}
