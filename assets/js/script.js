@@ -388,21 +388,81 @@ document.addEventListener("click", function (event) {
 
 
 
-/* Measure the fixed footer for page spacing. */
-document.addEventListener("DOMContentLoaded", function () {
-  const footer = document.querySelector("body > .site-footer");
-  if (!footer) return;
+(function () {
+  const siteRoot = new URL("../../", document.currentScript.src);
+  const socialLinks = [
+    ["Facebook", socialProfileUrls.facebook, "M14 8.2V6.6c0-.8.2-1.3 1.3-1.3h1.6V2.5c-.8-.1-1.6-.2-2.4-.2-2.5 0-4.2 1.5-4.2 4.2v1.7H7.5v3.2h2.8v8.3H14v-8.3h2.7l.4-3.2H14z"],
+    ["Instagram", socialProfileUrls.instagram, "M7.5 2.8h9A4.7 4.7 0 0 1 21.2 7.5v9a4.7 4.7 0 0 1-4.7 4.7h-9a4.7 4.7 0 0 1-4.7-4.7v-9A4.7 4.7 0 0 1 7.5 2.8zm0 2A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9zm4.5 3a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4zm0 2a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zm4.6-2.3a1 1 0 1 1 0 2.1 1 1 0 0 1 0-2.1z"],
+    ["WhatsApp", "https://wa.me/37444181230", "M12 2.2a9.7 9.7 0 0 0-8.4 14.5L2.4 21.8l5.2-1.2A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .7.7-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.5-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.2.2-.3.2-.6.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2.1-.4 0-.5 0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.1 1.6.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.2-.1-.4-.2-.7-.3z"],
+    ["Telegram", "tg://resolve?phone=37444181230", "M21.8 4.6 18.6 19.7c-.2 1-.8 1.2-1.6.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9L18.1 6.7c.4-.3-.1-.5-.6-.2L6.6 13.4 1.9 12c-1-.3-1-1 .2-1.5L20.5 3.4c.9-.3 1.7.2 1.3 1.2z"]
+  ];
 
-  function updateFooterHeight() {
-    const height = Math.ceil(footer.getBoundingClientRect().height);
-    document.documentElement.style.setProperty("--site-footer-height", height + "px");
-  }
+  document.addEventListener("DOMContentLoaded", function () {
+    const footer = document.querySelector("body > .site-footer");
+    if (!footer) return;
 
-  updateFooterHeight();
-  if (typeof ResizeObserver === "function") {
-    new ResizeObserver(updateFooterHeight).observe(footer);
-  }
-});
+    const isEnglish = document.documentElement.lang === "en";
+    const localeRoot = new URL(isEnglish ? "en/" : "am/", siteRoot);
+    const contact = isEnglish ? "Contact" : "Կապ";
+    const homeTitle = isEnglish ? "Home" : "Գլխավոր";
+    const menuTitle = isEnglish ? "Explore" : "Կայքի բաժիններ";
+    const address = isEnglish ? "15a Nalbandyan Blind Alley, Yerevan" : "Նալբանդյան փակուղի 15ա, Երևան";
+    const links = [
+      ["index.html", homeTitle],
+      ["team.html", isEnglish ? "Our team" : "Մեր թիմը"],
+      ["services.html", isEnglish ? "Services" : "Ծառայություններ"],
+      ["index.html#faq", isEnglish ? "Frequently asked questions" : "Հաճախ տրվող հարցեր"],
+      ["contact.html", contact]
+    ];
+
+    const navigation = links.map(function ([page, label]) {
+      return `<li><a href="${new URL(page, localeRoot)}">${label}</a></li>`;
+    }).join("");
+    const socials = socialLinks.map(function ([label, destination, icon]) {
+      return `<a href="${destination}" target="_blank" rel="noopener" aria-label="${label}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon}"></path></svg>
+      </a>`;
+    }).join("");
+
+    footer.insertAdjacentHTML("afterbegin", `
+      <div class="container footer-content">
+        <a class="footer-logo" href="${new URL("index.html", localeRoot)}" aria-label="Mindful Armenia · ${homeTitle}">
+          <img src="${new URL("assets/images/logos/5.png", siteRoot)}" alt="" width="1001" height="981" loading="lazy">
+        </a>
+        <nav class="footer-nav" aria-labelledby="footer-menu-title">
+          <h2 id="footer-menu-title">${menuTitle}</h2>
+          <ul>${navigation}</ul>
+        </nav>
+        <div class="footer-contact">
+          <h2>${contact}</h2>
+          <address class="footer-contact-details">
+            <a href="tel:+37444181230">+374 44 18 12 30</a>
+            <a href="mailto:mindful.arm@gmail.com">mindful.arm@gmail.com</a>
+            <a href="${new URL("contact.html#contact-maps-title", localeRoot)}">${address}</a>
+          </address>
+          <div class="footer-socials">${socials}</div>
+        </div>
+      </div>
+    `);
+
+    const button = document.querySelector(".floating-contact-btn");
+    if (!button) return;
+
+    // Stop the floating link at the footer without covering its contact links.
+    function positionContactButton() {
+      const visibleHeight = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top);
+      button.style.setProperty("--footer-in-view", visibleHeight + "px");
+    }
+
+    positionContactButton();
+    window.addEventListener("scroll", positionContactButton, { passive: true });
+    window.addEventListener("resize", positionContactButton);
+    window.addEventListener("pageshow", positionContactButton);
+    if (typeof ResizeObserver === "function") {
+      new ResizeObserver(positionContactButton).observe(document.body);
+    }
+  });
+})();
 
 (function () {
   const navOrder = [
@@ -497,6 +557,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function isAllowedLink(link) {
     if (!link || !link.href) return false;
+    if (document.body.classList.contains("error-page")) return false;
     if (link.classList && link.classList.contains("lang-switch")) return false;
     if (link.target === "_blank") return false;
     if (link.hasAttribute("download")) return false;
@@ -505,13 +566,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (url.origin !== window.location.origin) return false;
     if (url.href === window.location.href) return false;
-    if (url.hash && url.pathname === window.location.pathname) return false;
+    if (url.hash && (url.pathname === window.location.pathname || link.closest(".footer-nav"))) return false;
 
     return navOrder.includes(pageName(url.href));
   }
 
   function bindLinks() {
-    document.querySelectorAll(".main-nav a").forEach(function (link) {
+    document.querySelectorAll(".main-nav a, .footer-nav a").forEach(function (link) {
       if (link.dataset.stableSpaAssetsBound === "1") return;
 
       link.dataset.stableSpaAssetsBound = "1";
@@ -556,7 +617,51 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Reserve the tallest menu at the current width, including wrapped translations.
+  function sizeServiceGrid() {
+    const grid = document.querySelector("body > .services-overview .service-card-grid");
+    if (!grid) return;
+
+    const stacked = window.matchMedia("(max-width: 700px)").matches;
+    grid.querySelectorAll(".service-card").forEach((card) => {
+      if (stacked) card.setAttribute("name", "services");
+      else card.removeAttribute("name");
+    });
+
+    const measure = grid.cloneNode(true);
+    measure.inert = true;
+    measure.style.cssText = "position:absolute;visibility:hidden;top:0;left:0";
+    measure.style.width = grid.getBoundingClientRect().width + "px";
+    const cards = measure.querySelectorAll(".service-card");
+    cards.forEach((card) => {
+      card.removeAttribute("id");
+      card.removeAttribute("name");
+      card.open = false;
+    });
+    grid.after(measure);
+    let height = 0;
+    cards.forEach((card) => {
+      card.open = true;
+      height = Math.max(height, measure.getBoundingClientRect().height);
+      card.open = false;
+    });
+    measure.remove();
+    grid.style.minHeight = height + "px";
+  }
+
+  let serviceResizeFrame;
+  window.addEventListener("resize", () => {
+    if (serviceResizeFrame) return;
+    serviceResizeFrame = requestAnimationFrame(() => {
+      serviceResizeFrame = null;
+      sizeServiceGrid();
+    });
+  });
+
   function initServiceCards() {
+    if (!document.querySelector("body > .services-overview")) return;
+    sizeServiceGrid();
+    document.fonts.ready.then(sizeServiceGrid);
     document.querySelectorAll(".service-card-grid .service-card").forEach((card) => {
       const summary = card.querySelector("summary");
       let openedByHover = false;
@@ -854,40 +959,6 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   }, true);
-})();
-
-
-/* Floating contact scroll animation */
-(function () {
-  let lastY = window.scrollY || 0;
-  let ticking = false;
-  let resetTimer = null;
-
-  function updateFloatingContactDirection() {
-    const currentY = window.scrollY || 0;
-    const diff = currentY - lastY;
-
-    if (Math.abs(diff) > 4) {
-      document.body.classList.toggle("floating-contact-scroll-down", diff > 0);
-      document.body.classList.toggle("floating-contact-scroll-up", diff < 0);
-      lastY = currentY;
-
-      window.clearTimeout(resetTimer);
-      resetTimer = window.setTimeout(function () {
-        document.body.classList.remove("floating-contact-scroll-down");
-        document.body.classList.remove("floating-contact-scroll-up");
-      }, 650);
-    }
-
-    ticking = false;
-  }
-
-  window.addEventListener("scroll", function () {
-    if (!ticking) {
-      window.requestAnimationFrame(updateFloatingContactDirection);
-      ticking = true;
-    }
-  }, { passive: true });
 })();
 
 
