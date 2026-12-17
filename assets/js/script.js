@@ -1,3 +1,13 @@
+function isValidContactEmail(input) {
+  // The browser allows a single-label domain and dots at the edges of the local part.
+  const value = input.value.trim();
+  return !input.validity.typeMismatch &&
+    !value.includes("..") &&
+    !value.startsWith(".") &&
+    !value.includes(".@") &&
+    /@[^@.]+\.[^@]+$/.test(value);
+}
+
 function initContactForm() {
   const contactForm = document.getElementById("contactForm");
   if (!contactForm || contactForm.dataset.initialized === "true") return;
@@ -22,6 +32,9 @@ function initContactForm() {
 
   const isEnglish = pageLanguage.startsWith("en");
   const minimumMessageLength = 10;
+  const segmenter = typeof Intl.Segmenter === "function"
+    ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
+    : null;
 
   const formText = isEnglish
     ? {
@@ -190,7 +203,7 @@ function initContactForm() {
       return setError("email", formText.required);
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    if (!isValidContactEmail(emailInput)) {
       return setError("email", formText.emailInvalid);
     }
 
@@ -200,8 +213,12 @@ function initContactForm() {
   function validateMessage() {
     const value = messageInput.value.trim();
     if (!value) return setError("message", formText.required);
-    if (value.length < minimumMessageLength) return setError("message", formText.messageTooShort);
-    return setError("message", "");
+    const characters = segmenter ? segmenter.segment(value) : value;
+    let count = 0;
+    for (const character of characters) {
+      if (++count === minimumMessageLength) return setError("message", "");
+    }
+    return setError("message", formText.messageTooShort);
   }
 
   countryButton.addEventListener("click", function (event) {
@@ -910,7 +927,7 @@ document.addEventListener("click", function (event) {
     if (!email) {
       setFieldError(emailField, m.email);
       valid = false;
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    } else if (!isValidContactEmail(emailField)) {
       setFieldError(emailField, m.emailInvalid);
       valid = false;
     }
