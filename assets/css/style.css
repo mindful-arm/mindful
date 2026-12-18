@@ -4242,6 +4242,24 @@ main [class*="separator"] {
   fixed side navigation with real section titles.
 */
 
+.therapy-detail-hero--compact {
+  padding: clamp(22px, 2.5vw, 36px) 0;
+}
+
+.therapy-detail-hero--compact h1 {
+  width: min(100% - 56px, 1220px);
+  max-width: none;
+  margin: 0 auto;
+  font-size: clamp(26px, 3.2vw, 48px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.therapy-detail-hero--compact + .therapy-detail-content-section {
+  padding-top: clamp(20px, 2.5vw, 36px) !important;
+}
+
 .therapy-detail-content-section {
   padding-top: clamp(66px, 6vw, 94px) !important;
   padding-bottom: clamp(76px, 8vw, 116px) !important;
@@ -4491,6 +4509,10 @@ main [class*="separator"] {
 ========================= */
 
 @media (max-width: 720px) {
+  .therapy-detail-hero--compact h1 {
+    width: calc(100% - 32px);
+  }
+
   .therapy-detail-content-section {
     padding-top: 48px !important;
     padding-bottom: 72px !important;
