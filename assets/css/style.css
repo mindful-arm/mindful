@@ -1053,19 +1053,16 @@ details p {
 }
 
 .team-photo {
-  height: 360px;
-  background: var(--bg);
-  display: grid;
-  place-items: center;
-  color: var(--muted);
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
 }
 
 .team-photo img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 35%;
+  object-fit: contain;
 }
 
 .team-card-content {
@@ -1900,10 +1897,6 @@ details p {
     grid-template-columns: 1fr;
   }
 
-  .team-photo {
-    height: 300px;
-  }
-
   .process-item {
     grid-template-columns: 1fr;
     gap: 10px;
@@ -2519,7 +2512,6 @@ body {
   box-shadow: 0 22px 46px rgba(31, 42, 46, 0.095) !important;
 }
 
-.team-photo,
 .specialist-photo {
   height: 255px !important;
   min-height: 255px !important;
@@ -2584,7 +2576,6 @@ body {
     gap: 20px !important;
   }
 
-  .team-photo,
   .specialist-photo {
     height: 220px !important;
     min-height: 220px !important;
