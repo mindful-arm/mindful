@@ -757,9 +757,14 @@ document.addEventListener("click", function (event) {
     const animations = [
       previousMain.animate([{ translate: "0px 0" }, { translate: -distance + "px 0" }], timing)
     ];
-    const content = nextMain.querySelectorAll(
+    const content = Array.from(nextMain.querySelectorAll(
       ":scope > .container:not(section), :scope > section > .container, :scope > section.container > *"
-    );
+    ));
+    // Services is short enough for the footer to enter the viewport with the cards.
+    if (nextMain.matches(".services-overview")) {
+      const footer = document.querySelector("body > .site-footer");
+      if (footer) content.push(footer);
+    }
     content.forEach((element) => {
       animations.push(element.animate(
         [{ translate: distance + "px 0" }, { translate: "0px 0" }],
