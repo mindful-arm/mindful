@@ -6464,6 +6464,18 @@ a[aria-current="location"] {
   }
 }
 
+@media (max-width: 390px) {
+  .specialist-v2-article {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+
+  /* Fit the longest Armenian heading between the page and card insets. */
+  .specialist-v2-section:lang(hy) h2 {
+    font-size: clamp(20px, 8.5vw - 7px, 26px);
+  }
+}
+
 /* SPECIALIST_PROFILE_V2_END */
 
 /* SPECIALIST_HERO_REFINED_START */
