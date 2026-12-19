@@ -829,6 +829,9 @@ document.addEventListener("click", function (event) {
   });
 
   document.addEventListener("DOMContentLoaded", function () {
+    // The 404 page uses <base> because the requested URL can be nested anywhere.
+    if (document.body.classList.contains("error-page")) return;
+
     absolutizeLinks(document, window.location.href);
     bindLinks();
     setActiveNav(window.location.href);
